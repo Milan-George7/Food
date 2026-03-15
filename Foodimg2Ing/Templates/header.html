@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>PIXELS TO PLATE</title>
+<link rel="shortcut icon" href="{{ url_for('static', filename='images/cooking.ico') }}">
+
+<!-- Bootstrap -->
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css">
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"/>
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+/* ================== THEME ================== */
+:root{
+    --bg:#f8fafc;
+    --glass:rgba(255,255,255,.65);
+    --border:rgba(255,255,255,.35);
+    --text:#020617;
+    --muted:#64748b;
+    --accent1:#6366f1;
+    --accent2:#22d3ee;
+}
+
+body.dark-mode{
+    --bg:#020617;
+    --glass:rgba(2,6,23,.7);
+    --border:rgba(255,255,255,.08);
+    --text:#e5e7eb;
+    --muted:#94a3b8;
+}
+
+/* ================== BASE ================== */
+body{
+    font-family:'Inter',sans-serif;
+    color:var(--text);
+    background:
+        radial-gradient(1200px circle at 10% 10%, rgba(99,102,241,.25), transparent 40%),
+        radial-gradient(1000px circle at 90% 20%, rgba(34,211,238,.25), transparent 45%),
+        var(--bg);
+    transition:background .6s,color .4s;
+    overflow-x:hidden;
+}
+
+/* ================== NAVBAR ================== */
+.navbar{
+    background:var(--glass)!important;
+    backdrop-filter:blur(22px) saturate(160%);
+    border-bottom:1px solid var(--border);
+    box-shadow:0 25px 60px rgba(0,0,0,.18);
+}
+
+.navbar::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:linear-gradient(90deg,transparent,rgba(99,102,241,.15),transparent);
+    opacity:.3;
+    pointer-events:none;
+}
+
+.navbar-brand{
+    font-weight:800;
+    font-size:22px;
+    letter-spacing:.3px;
+    display:flex;
+    align-items:center;
+}
+
+.brand-text{
+    background:linear-gradient(135deg,var(--accent1),var(--accent2));
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+/* ================== NAV LINKS ================== */
+.nav-link{
+    position:relative;
+    font-weight:500;
+    margin-left:16px;
+    color:var(--text)!important;
+    transition:.3s;
+}
+
+.nav-link::after{
+    content:"";
+    position:absolute;
+    bottom:2px;
+    left:0;
+    width:0;
+    height:2px;
+    background:linear-gradient(90deg,var(--accent1),var(--accent2));
+    transition:.35s;
+}
+
+.nav-link:hover{
+    transform:translateY(-2px);
+}
+.nav-link:hover::after{
+    width:100%;
+}
+
+/* ================== PAGE ================== */
+.page-wrapper{
+    min-height:100vh;
+    padding:40px 30px;
+}
+
+/* ================== GLASS ================== */
+.glass{
+    background:var(--glass);
+    backdrop-filter:blur(22px) saturate(160%);
+    border-radius:20px;
+    border:1px solid var(--border);
+    box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.15),
+        0 30px 70px rgba(0,0,0,.35);
+}
+
+/* ================== ALERT ================== */
+.alert{
+    border-radius:16px;
+    padding:16px 20px;
+    font-weight:500;
+}
+
+/* ================== DARK TOGGLE ================== */
+.dark-toggle{
+    position:fixed;
+    right:28px;
+    bottom:28px;
+    width:58px;
+    height:58px;
+    border-radius:50%;
+    background:linear-gradient(135deg,var(--accent1),var(--accent2));
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:white;
+    cursor:pointer;
+    box-shadow:0 25px 60px rgba(0,0,0,.5);
+    transition:.5s cubic-bezier(.4,0,.2,1);
+    z-index:999;
+}
+
+.dark-toggle:hover{
+    transform:rotate(180deg) scale(1.15);
+}
+
+/* ================== MOBILE ================== */
+@media(max-width:768px){
+    .navbar-brand{font-size:18px;}
+    .nav-link{margin-left:0;}
+    .page-wrapper{padding:25px 15px;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg fixed-top">
+<div class="container">
+
+<a class="navbar-brand" href="{{ url_for('home') }}">
+    <img src="{{ url_for('static', filename='images/cooking.ico') }}" width="36" class="mr-2">
+    <span class="brand-text">PIXELS TO PLATE</span>
+</a>
+
+<button class="navbar-toggler" data-toggle="collapse" data-target="#nav">
+    <span class="navbar-toggler-icon"></span>
+</button>
+
+<div class="collapse navbar-collapse" id="nav">
+<ul class="navbar-nav ml-auto">
+
+<li class="nav-item"><a class="nav-link" href="{{ url_for('home') }}">Home</a></li>
+<li class="nav-item"><a class="nav-link" href="{{ url_for('services') }}">Services</a></li>
+<li class="nav-item"><a class="nav-link" href="{{ url_for('recommendation') }}">AI Recommendation</a></li>
+<li class="nav-item"><a class="nav-link" href="{{ url_for('disease_alerts') }}">Health Alerts</a></li>
+<li class="nav-item"><a class="nav-link" href="{{ url_for('feedback') }}">Feedback</a></li>
+<li class="nav-item"><a class="nav-link" href="{{ url_for('about') }}">About</a></li>
+
+{% if 'username' in session %}
+<li class="nav-item">
+<a class="nav-link text-danger" href="{{ url_for('logout') }}">
+<i class="fas fa-sign-out-alt"></i> Logout
+</a>
+</li>
+{% else %}
+<li class="nav-item"><a class="nav-link" href="{{ url_for('login') }}">Login</a></li>
+<li class="nav-item"><a class="nav-link" href="{{ url_for('register') }}">Register</a></li>
+{% endif %}
+
+</ul>
+</div>
+</div>
+</nav>
+
+<!-- CONTENT -->
+<div class="page-wrapper container-fluid mt-5 pt-5">
+
+<div class="container mt-3">
+{% with messages = get_flashed_messages() %}
+{% if messages %}
+{% for message in messages %}
+<div class="alert alert-info glass">{{ message }}</div>
+{% endfor %}
+{% endif %}
+{% endwith %}
+</div>
+
+{% block content %}{% endblock %}
+
+</div>
+
+<!-- DARK MODE -->
+<div class="dark-toggle" onclick="toggleDark()">
+<i class="fas fa-moon"></i>
+</div>
+
+<!-- JS -->
+<script src="https://code.jquery.com/jquery-3.2.1.slim.min.js"></script>
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js"></script>
+
+<script>
+function toggleDark(){
+    document.body.classList.toggle("dark-mode");
+    localStorage.setItem("dark",document.body.classList.contains("dark-mode"));
+}
+if(localStorage.getItem("dark")==="true"){
+    document.body.classList.add("dark-mode");
+}
+</script>
+
+</body>
+</html>

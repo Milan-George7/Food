@@ -1,0 +1,141 @@
+{% extends "header.html" %}
+{% block content %}
+
+<div class="container py-5">
+
+    <!-- Page Header -->
+    <div class="text-center mb-5">
+        <h1 class="font-weight-bold">Our Services</h1>
+        <p class="text-muted mt-2">
+            Intelligent food analysis powered by AI — turning pixels into healthy plates.
+        </p>
+        <hr class="w-25 mx-auto">
+    </div>
+
+    <!-- Services Grid -->
+    <div class="row">
+
+        <!-- Service 1 -->
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 shadow-lg border-0 service-card">
+                <div class="card-body text-center">
+                    <i class="fas fa-camera fa-3x text-primary mb-3"></i>
+                    <h5 class="card-title font-weight-bold">
+                        Food Image Recognition
+                    </h5>
+                    <p class="card-text text-muted">
+                        Upload a food image and our AI model accurately identifies
+                        the dish along with its ingredients using deep learning.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Service 2 -->
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 shadow-lg border-0 service-card">
+                <div class="card-body text-center">
+                    <i class="fas fa-leaf fa-3x text-success mb-3"></i>
+                    <h5 class="card-title font-weight-bold">
+                        Ingredient & Calorie Analysis
+                    </h5>
+                    <p class="card-text text-muted">
+                        Each detected ingredient is analyzed to estimate
+                        calorie content and nutritional impact.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Service 3 -->
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 shadow-lg border-0 service-card">
+                <div class="card-body text-center">
+                    <i class="fas fa-heartbeat fa-3x text-danger mb-3"></i>
+                    <h5 class="card-title font-weight-bold">
+                        Disease-Aware Food Alerts
+                    </h5>
+                    <p class="card-text text-muted">
+                        Get warnings when certain foods are not recommended
+                        for specific health conditions.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Service 4 -->
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 shadow-lg border-0 service-card">
+                <div class="card-body text-center">
+                    <i class="fas fa-utensils fa-3x text-warning mb-3"></i>
+                    <h5 class="card-title font-weight-bold">
+                        Smart Recipe Suggestions
+                    </h5>
+                    <p class="card-text text-muted">
+                        Automatically generates cooking instructions
+                        and recipes based on detected ingredients.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Service 5 -->
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 shadow-lg border-0 service-card">
+                <div class="card-body text-center">
+                    <i class="fas fa-chart-line fa-3x text-info mb-3"></i>
+                    <h5 class="card-title font-weight-bold">
+                        Nutrition Recommendation
+                    </h5>
+                    <p class="card-text text-muted">
+                        Personalized food recommendations presented
+                        in a clean, easy-to-understand interface.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Service 6 -->
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 shadow-lg border-0 service-card">
+                <div class="card-body text-center">
+                    <i class="fas fa-shield-alt fa-3x text-secondary mb-3"></i>
+                    <h5 class="card-title font-weight-bold">
+                        Secure & Privacy-Focused
+                    </h5>
+                    <p class="card-text text-muted">
+                        User sessions and data are handled securely
+                        without exposing personal information.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Disclaimer -->
+    <div class="alert alert-warning mt-5 text-center">
+        <strong>Disclaimer:</strong>
+        This system provides AI-assisted insights and is not a substitute
+        for professional medical advice.
+    </div>
+
+</div>
+
+<!-- Page-specific styling -->
+<style>
+    .service-card {
+        border-radius: 16px;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        background: rgba(255, 255, 255, 0.95);
+    }
+    body.dark-mode .service-card {
+        background: #020617;
+    }
+    .service-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+    }
+</style>
+
+{% endblock %}

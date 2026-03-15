@@ -1,0 +1,288 @@
+{% extends "header.html" %}
+{% block content %}
+
+<div class="container py-5 health-awareness-page">
+
+<!-- ================================================= -->
+<!-- PAGE HEADER -->
+<!-- ================================================= -->
+<div class="text-center mb-5">
+    <h1 class="font-weight-bold text-danger">
+        Food Restrictions, Disease Awareness & Dietary Guidance
+    </h1>
+    <p class="subtitle mt-2">
+        Evidence-based nutritional awareness for managing lifestyle and
+        chronic health conditions using AI-assisted insights.
+    </p>
+    <hr class="w-25 mx-auto">
+</div>
+
+<!-- ================================================= -->
+<!-- INTRODUCTION -->
+<!-- ================================================= -->
+<div class="card info-card mb-4">
+    <div class="card-body">
+        <h4 class="section-title">
+            How Diet Impacts Health
+        </h4>
+        <p>
+            Food plays a central role in metabolic health, cardiovascular
+            performance, inflammation control, digestion, and hormonal balance.
+            Poor dietary patterns can silently accelerate disease progression.
+        </p>
+        <p class="mb-0">
+            This guide highlights foods commonly restricted for specific
+            conditions and explains <strong>why</strong> moderation or avoidance
+            is recommended.
+        </p>
+    </div>
+</div>
+
+<!-- ================================================= -->
+<!-- DISEASE SECTIONS -->
+<!-- ================================================= -->
+
+{% macro disease_block(icon, title, desc, items) %}
+<div class="card disease-card mb-4">
+<div class="card-body">
+<h4 class="section-title text-danger">
+    <i class="fas {{ icon }}"></i> {{ title }}
+</h4>
+<p class="text-muted">{{ desc }}</p>
+<ul class="list-group list-group-flush">
+{% for item in items %}
+<li class="list-group-item">
+<strong>{{ item.name }}</strong>
+<span class="badge badge-{{ item.level }} ml-2">{{ item.label }}</span>
+<p class="small text-muted mb-0">
+AI Insight: {{ item.ai }}
+</p>
+</li>
+{% endfor %}
+</ul>
+</div>
+</div>
+{% endmacro %}
+
+{{ disease_block(
+    "fa-heartbeat",
+    "Diabetes",
+    "Diabetes affects blood sugar regulation. High-glycemic foods cause rapid glucose spikes.",
+    [
+        {"name":"Sugary Desserts","level":"danger","label":"High Risk","ai":"Triggers sharp blood glucose spikes"},
+        {"name":"White Rice & Refined Grains","level":"warning","label":"Medium Risk","ai":"Rapid digestion raises insulin demand"},
+        {"name":"Sugary Beverages","level":"danger","label":"High Risk","ai":"Liquid sugars bypass satiety mechanisms"}
+    ]
+)}}
+
+{{ disease_block(
+    "fa-heart",
+    "Heart Disease",
+    "Cardiovascular health is strongly influenced by fat quality, cholesterol, and sodium intake.",
+    [
+        {"name":"Fried Foods","level":"danger","label":"High Risk","ai":"Raises LDL cholesterol and arterial plaque"},
+        {"name":"Processed Meats","level":"warning","label":"Medium Risk","ai":"High sodium strains heart function"},
+        {"name":"Butter & Ghee (Excess)","level":"warning","label":"Medium Risk","ai":"Saturated fats may elevate cholesterol"}
+    ]
+)}}
+
+{{ disease_block(
+    "fa-tachometer-alt",
+    "Hypertension",
+    "Blood pressure is highly sensitive to sodium intake and fluid retention.",
+    [
+        {"name":"Pickles & Preserved Foods","level":"danger","label":"High Risk","ai":"Extremely high sodium spikes BP"},
+        {"name":"Instant Noodles","level":"warning","label":"Medium Risk","ai":"Hidden salt in seasoning packets"},
+        {"name":"Packaged Snacks","level":"warning","label":"Medium Risk","ai":"Long-term sodium accumulation"}
+    ]
+)}}
+
+{{ disease_block(
+    "fa-weight",
+    "Obesity",
+    "Excess calories combined with poor food quality lead to weight gain and metabolic imbalance.",
+    [
+        {"name":"Fast Food","level":"danger","label":"High Risk","ai":"High calories with low nutritional density"},
+        {"name":"Sugary Snacks","level":"warning","label":"Medium Risk","ai":"Encourages fat storage and hunger cycles"}
+    ]
+)}}
+
+{{ disease_block(
+    "fa-stomach",
+    "Digestive Disorders",
+    "Certain foods may irritate the digestive tract and worsen symptoms like acidity or bloating.",
+    [
+        {"name":"Spicy Foods","level":"warning","label":"Medium Risk","ai":"May irritate stomach lining"},
+        {"name":"Carbonated Drinks","level":"warning","label":"Medium Risk","ai":"Increases bloating and reflux"}
+    ]
+)}}
+
+<!-- ================================================= -->
+<!-- RISK CHART -->
+<!-- ================================================= -->
+<div class="card info-card mb-4">
+<div class="card-body">
+<h4 class="section-title">
+    Overall Dietary Risk Comparison
+</h4>
+<p class="text-muted">
+    Relative dietary risk severity across common health conditions.
+</p>
+<canvas id="riskChart" height="120"></canvas>
+</div>
+</div>
+
+<!-- ================================================= -->
+<!-- GENERAL RECOMMENDATIONS -->
+<!-- ================================================= -->
+<div class="card info-card mb-4">
+<div class="card-body">
+<h4 class="section-title">
+    Universal Nutrition Best Practices
+</h4>
+<ul class="styled-list">
+<li>Prioritize whole foods over processed alternatives</li>
+<li>Maintain consistent meal timings</li>
+<li>Practice portion awareness rather than elimination</li>
+<li>Balance calorie intake with physical activity</li>
+<li>Stay hydrated and limit sugary drinks</li>
+<li>Seek professional guidance for chronic conditions</li>
+</ul>
+</div>
+</div>
+
+<!-- ================================================= -->
+<!-- ACTION -->
+<!-- ================================================= -->
+<div class="text-center mt-4">
+<button class="btn btn-outline-primary" onclick="window.print()">
+<i class="fas fa-file-pdf mr-1"></i> Download Health Summary (PDF)
+</button>
+</div>
+
+<!-- ================================================= -->
+<!-- DISCLAIMER -->
+<!-- ================================================= -->
+<div class="alert alert-warning mt-5">
+<strong>Disclaimer:</strong>
+This content is educational and does not replace medical or dietary consultation.
+</div>
+
+</div>
+
+<!-- ================================================= -->
+<!-- STYLES (LIGHT + DARK MODE) -->
+<!-- ================================================= -->
+<style>
+.health-awareness-page{ max-width:1100px; }
+
+.subtitle{ opacity:.75; max-width:720px; margin:auto; }
+
+.section-title{
+    font-weight:700;
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.info-card, .disease-card{
+    border-radius:20px;
+    border:none;
+    background:rgba(255,255,255,.96);
+    box-shadow:0 20px 50px rgba(0,0,0,.08);
+    transition:.25s;
+}
+.info-card:hover,
+.disease-card:hover{
+    transform:translateY(-2px);
+}
+
+.list-group-item{
+    background:transparent;
+    border-color:rgba(0,0,0,.06);
+}
+
+.styled-list li{
+    margin-bottom:10px;
+}
+
+/* ================= DARK MODE ================= */
+body.dark-mode{
+    background:#020617;
+    color:#e5e7eb;
+}
+body.dark-mode .info-card,
+body.dark-mode .disease-card{
+    background:rgba(2,6,23,.92);
+    box-shadow:0 20px 60px rgba(0,0,0,.6);
+}
+body.dark-mode .text-muted{
+    color:#94a3b8 !important;
+}
+body.dark-mode .list-group-item{
+    border-color:rgba(255,255,255,.1);
+}
+
+/* ================= BADGES ================= */
+.badge-danger{ background:#ef4444; }
+.badge-warning{ background:#f59e0b; color:#111; }
+
+/* ================= BUTTON ================= */
+.btn-outline-primary{
+    border-radius:999px;
+    padding:10px 22px;
+}
+body.dark-mode .btn-outline-primary{
+    color:#22d3ee;
+    border-color:#22d3ee;
+}
+body.dark-mode .btn-outline-primary:hover{
+    background:#22d3ee;
+    color:#020617;
+}
+
+/* ================= ALERT ================= */
+.alert-warning{
+    border-radius:16px;
+}
+body.dark-mode .alert-warning{
+    background:#3b2f05;
+    border-color:#854d0e;
+    color:#fde68a;
+}
+</style>
+
+<!-- ================================================= -->
+<!-- CHART -->
+<!-- ================================================= -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+const dark = document.body.classList.contains("dark-mode");
+
+new Chart(document.getElementById("riskChart"), {
+    type: 'bar',
+    data: {
+        labels: ['Diabetes','Heart','BP','Obesity','Digestive'],
+        datasets: [{
+            data: [8,7,6,7,5],
+            backgroundColor: ['#ef4444','#f97316','#facc15','#fb7185','#60a5fa']
+        }]
+    },
+    options: {
+        responsive:true,
+        scales:{
+            y:{
+                beginAtZero:true,
+                max:10,
+                ticks:{ color: dark ? '#e5e7eb' : '#111' }
+            },
+            x:{
+                ticks:{ color: dark ? '#e5e7eb' : '#111' }
+            }
+        },
+        plugins:{ legend:{ display:false } }
+    }
+});
+</script>
+
+{% endblock %}

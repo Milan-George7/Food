@@ -1,0 +1,136 @@
+{% extends "header.html" %}
+{% block content %}
+
+<div id="app-shell" class="min-vh-100">
+
+  <section class="hero-section">
+    <div class="container py-4">
+
+      <div class="row justify-content-center align-items-start">
+
+        {# ================= LEFT PANEL (ONLY IF USED) ================= #}
+        {% if self.left_panel()|trim %}
+        <div class="col-lg-4 col-md-5 mb-4">
+          <div class="glass-card upload-panel">
+            {% block left_panel %}{% endblock %}
+          </div>
+        </div>
+        {% endif %}
+
+        {# ================= RIGHT PANEL ================= #}
+        <div class="{% if self.left_panel()|trim %}col-lg-8 col-md-7{% else %}col-lg-8 col-md-10{% endif %} mb-4">
+
+          <!-- IMAGE (ONLY IF IMAGE EXISTS) -->
+          {% if img %}
+          <div class="glass-card image-panel mb-4 text-center">
+            <img src="{{ url_for('static', filename=img) }}"
+                 alt="Uploaded food image"
+                 class="img-fluid food-preview">
+          </div>
+          {% endif %}
+
+          <!-- MAIN CONTENT -->
+          <div id="info" class="glass-card content-panel">
+            {% block home %}{% endblock %}
+          </div>
+
+          <!-- LOADER -->
+          <div id="loading"
+               class="glass-card content-panel text-center d-none mt-3">
+            <div class="ai-loader mx-auto my-4"></div>
+            <h5 class="text-muted">AI is analyzing your food image…</h5>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+</div>
+
+{% block modal %}{% endblock %}
+
+<!-- ================= STYLES ================= -->
+<style>
+:root{
+  --primary:#6366f1;
+  --accent:#22d3ee;
+  --bg-light:#f8fafc;
+  --bg-dark:#020617;
+}
+
+/* BACKGROUND */
+#app-shell{
+  background:radial-gradient(circle at top,#eef2ff,var(--bg-light));
+}
+body.dark-mode #app-shell{
+  background:radial-gradient(circle at top,var(--bg-dark),var(--bg-dark));
+}
+
+/* GLASS CARD */
+.glass-card{
+  background:rgba(255,255,255,.9);
+  backdrop-filter:blur(24px) saturate(160%);
+  border-radius:26px;
+  border:1px solid rgba(255,255,255,.35);
+  box-shadow:0 40px 120px rgba(0,0,0,.12);
+  padding:26px;
+}
+body.dark-mode .glass-card{
+  background:rgba(2,6,23,.92);
+  border-color:rgba(255,255,255,.08);
+  box-shadow:0 40px 120px rgba(0,0,0,.7);
+}
+
+/* PANELS */
+.upload-panel{ min-height:420px; }
+
+/* IMAGE */
+.image-panel{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+.food-preview{
+  max-height:320px;
+  border-radius:18px;
+  object-fit:contain;
+  box-shadow:0 20px 50px rgba(0,0,0,.25);
+}
+
+/* LOADER */
+.ai-loader{
+  width:70px;
+  height:70px;
+  border-radius:50%;
+  border:5px solid rgba(99,102,241,.2);
+  border-top-color:var(--primary);
+  animation:spin 1s linear infinite;
+}
+@keyframes spin{
+  to{transform:rotate(360deg)}
+}
+
+/* TEXT */
+.text-muted{ opacity:.75; }
+body.dark-mode .text-muted{ color:#94a3b8 !important; }
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .upload-panel{ min-height:auto; }
+  .food-preview{ max-height:220px; }
+}
+</style>
+
+<!-- ================= SCRIPT ================= -->
+<script>
+function showLoader(){
+  document.getElementById("info")?.classList.add("d-none");
+  document.getElementById("loading")?.classList.remove("d-none");
+}
+</script>
+
+{% block scripts %}{% endblock %}
+{% endblock %}

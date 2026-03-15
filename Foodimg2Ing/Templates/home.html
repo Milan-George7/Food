@@ -1,0 +1,213 @@
+{% extends "layout.html" %}
+{% block home %}
+
+<div class="container py-5">
+<div class="row justify-content-center">
+
+<!-- ================= UPLOAD SECTION ================= -->
+<div id="uploadSection" class="col-md-8">
+
+<div class="glass upload-shell p-5 text-center">
+
+    <h2 class="hero-title">Pixels to Plate</h2>
+    <p class="hero-sub">
+        From food image to recipe & calories — powered by AI
+    </p>
+
+    <form method="POST"
+          action="{{ url_for('predict') }}"
+          enctype="multipart/form-data"
+          onsubmit="startPrediction()"
+          class="mt-4">
+
+        <div class="file-wrap mb-4">
+            <input type="file"
+                   name="imagefile"
+                   accept="image/*"
+                   required
+                   onchange="previewImage(this)">
+            <span>Select food image</span>
+        </div>
+
+        <img id="previewImg" class="preview-img d-none"/>
+
+        <button type="submit" class="predict-cta mt-4">
+            Analyze with AI
+        </button>
+    </form>
+
+    <p class="meta-text mt-3">
+        Average processing time ~ 40 seconds
+    </p>
+
+</div>
+</div>
+
+<!-- ================= PREDICTION STATE ================= -->
+<div id="predictingSection" class="col-md-8 d-none">
+
+<div class="glass predict-shell p-5 text-center">
+
+    <div class="ai-core mb-4"></div>
+
+    <h4 class="thinking-title">Analyzing food image</h4>
+
+    <p id="aiStep" class="thinking-step">
+        Extracting visual features…
+    </p>
+
+</div>
+</div>
+
+</div>
+</div>
+
+<!-- ================= STYLES ================= -->
+<style>
+/* ---------- SHELL ---------- */
+.upload-shell,
+.predict-shell{
+    border-radius:32px;
+    background:rgba(255,255,255,.82);
+    backdrop-filter:blur(24px) saturate(160%);
+    border:1px solid rgba(255,255,255,.35);
+}
+
+body.dark-mode .upload-shell,
+body.dark-mode .predict-shell{
+    background:rgba(2,6,23,.88);
+    border:1px solid rgba(255,255,255,.08);
+}
+
+/* ---------- HERO ---------- */
+.hero-title{
+    font-weight:800;
+    font-size:2.2rem;
+    background:linear-gradient(135deg,#6366f1,#22d3ee);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+.hero-sub{
+    opacity:.75;
+    max-width:520px;
+    margin:auto;
+}
+
+/* ---------- FILE ---------- */
+.file-wrap{
+    position:relative;
+    padding:18px;
+    border-radius:18px;
+    border:1px solid rgba(148,163,184,.35);
+    cursor:pointer;
+    transition:.25s;
+}
+.file-wrap:hover{
+    border-color:#6366f1;
+}
+.file-wrap input{
+    position:absolute;
+    inset:0;
+    opacity:0;
+    cursor:pointer;
+}
+.file-wrap span{
+    font-weight:600;
+    color:#64748b;
+}
+
+/* ---------- PREVIEW ---------- */
+.preview-img{
+    max-width:100%;
+    max-height:220px;
+    border-radius:20px;
+    margin-top:16px;
+    box-shadow:0 20px 50px rgba(0,0,0,.25);
+}
+
+/* ---------- CTA ---------- */
+.predict-cta{
+    background:linear-gradient(135deg,#6366f1,#22d3ee);
+    border:none;
+    color:#fff;
+    padding:14px 40px;
+    border-radius:999px;
+    font-weight:600;
+    transition:.3s;
+}
+.predict-cta:hover{
+    transform:translateY(-2px);
+    box-shadow:0 20px 50px rgba(99,102,241,.45);
+}
+
+/* ---------- META ---------- */
+.meta-text{
+    font-size:.85rem;
+    opacity:.65;
+}
+
+/* ---------- AI CORE ---------- */
+.ai-core{
+    width:88px;
+    height:88px;
+    border-radius:50%;
+    background:
+        radial-gradient(circle at center,#6366f1,transparent 60%);
+    animation:pulse 1.8s ease-in-out infinite;
+    margin:auto;
+}
+
+@keyframes pulse{
+    0%{box-shadow:0 0 0 0 rgba(99,102,241,.5);}
+    70%{box-shadow:0 0 0 24px rgba(99,102,241,0);}
+    100%{box-shadow:0 0 0 0 rgba(99,102,241,0);}
+}
+
+/* ---------- THINKING ---------- */
+.thinking-title{
+    font-weight:700;
+}
+.thinking-step{
+    opacity:.7;
+    margin-top:6px;
+}
+
+/* ---------- MOBILE ---------- */
+@media(max-width:576px){
+    .upload-shell,
+    .predict-shell{padding:30px 20px;}
+    .hero-title{font-size:1.8rem;}
+}
+</style>
+
+<!-- ================= SCRIPT ================= -->
+<script>
+function startPrediction(){
+    document.getElementById("uploadSection").classList.add("d-none");
+    document.getElementById("predictingSection").classList.remove("d-none");
+    cycleSteps();
+    return true;
+}
+
+function previewImage(input){
+    const img = document.getElementById("previewImg");
+    img.src = URL.createObjectURL(input.files[0]);
+    img.classList.remove("d-none");
+}
+
+function cycleSteps(){
+    const steps = [
+        "Extracting visual features…",
+        "Identifying ingredients…",
+        "Generating recipe structure…",
+        "Estimating calories…"
+    ];
+    let i = 0;
+    setInterval(()=>{
+        document.getElementById("aiStep").textContent = steps[i++ % steps.length];
+    },1800);
+}
+</script>
+
+{% endblock home %}

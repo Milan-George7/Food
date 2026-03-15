@@ -1,0 +1,190 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<div class="container py-5">
+
+    <!-- HERO -->
+    <div class="text-center mb-5">
+        <h1 class="about-title">About Pixels to Plate</h1>
+        <p class="about-subtitle">
+            Transforming food images into intelligent recipes and nutritional insights using AI
+        </p>
+    </div>
+
+    <!-- ABOUT CARD -->
+    <div class="row justify-content-center">
+        <div class="col-lg-9">
+
+            <div class="about-card glass shadow-lg">
+
+                <div class="card-body p-4 p-md-5">
+
+                    <!-- PROJECT TITLE -->
+                    <div class="section mb-4">
+                        <h5 class="section-title">
+                            <i class="fas fa-utensils mr-2"></i>
+                            Project Title
+                        </h5>
+                        <p class="section-text">
+                            <strong>Recipe Generation & Calorific Value Estimation from Food Images</strong>
+                        </p>
+                    </div>
+
+                    <!-- ABSTRACT -->
+                    <div class="section mb-4">
+                        <h5 class="section-title">
+                            <i class="fas fa-file-alt mr-2"></i>
+                            Abstract
+                        </h5>
+                        <p class="section-text">
+                            People enjoy food photography not only for visual appeal, but also because
+                            every dish carries a story embedded in its ingredients and preparation.
+                            However, a single food image does not reveal how the dish was prepared.
+                            <br><br>
+                            This project introduces an <strong>inverse cooking system</strong> that
+                            reconstructs cooking recipes directly from food images. The system first
+                            predicts the set of ingredients using a novel deep learning architecture
+                            that models ingredient dependencies without imposing an explicit order.
+                            <br><br>
+                            Based on the predicted ingredients, the model then generates detailed
+                            cooking instructions by jointly attending to both the image features
+                            and the inferred ingredient representations. Additionally, the system
+                            estimates the <strong>calorific value</strong> of the dish, enabling users
+                            to make more informed dietary decisions.
+                        </p>
+                    </div>
+
+                    <!-- FEATURES -->
+                    <div class="section mb-4">
+                        <h5 class="section-title">
+                            <i class="fas fa-brain mr-2"></i>
+                            Key Capabilities
+                        </h5>
+
+                        <div class="row mt-3">
+                            <div class="col-md-6 mb-3">
+                                <div class="feature-box">
+                                    <i class="fas fa-camera"></i>
+                                    <span>Food Image Recognition</span>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <div class="feature-box">
+                                    <i class="fas fa-list"></i>
+                                    <span>Ingredient Prediction</span>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <div class="feature-box">
+                                    <i class="fas fa-book-open"></i>
+                                    <span>Recipe Generation</span>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <div class="feature-box">
+                                    <i class="fas fa-fire"></i>
+                                    <span>Calorie Estimation</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TECH STACK -->
+                    <div class="section">
+                        <h5 class="section-title">
+                            <i class="fas fa-cogs mr-2"></i>
+                            Technology Stack
+                        </h5>
+                        <p class="section-text">
+                            Deep Learning · Computer Vision · Convolutional Neural Networks ·
+                            Transformer-based Models · Flask · Python · AI-driven Nutrition Analysis
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+<!-- STYLES -->
+<style>
+/* ================= TITLES ================= */
+.about-title{
+    font-weight:800;
+    font-size:2.4rem;
+    background:linear-gradient(135deg,#6366f1,#22d3ee);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+.about-subtitle{
+    max-width:720px;
+    margin:0 auto;
+    font-size:1rem;
+    opacity:.8;
+}
+
+/* ================= CARD ================= */
+.about-card{
+    border-radius:28px;
+    background:rgba(255,255,255,.82);
+    backdrop-filter:blur(22px) saturate(160%);
+    border:1px solid rgba(255,255,255,.35);
+}
+
+body.dark-mode .about-card{
+    background:rgba(2,6,23,.88);
+    border:1px solid rgba(255,255,255,.08);
+}
+
+/* ================= SECTIONS ================= */
+.section-title{
+    font-weight:700;
+    margin-bottom:12px;
+    color:#6366f1;
+}
+
+.section-text{
+    line-height:1.75;
+    opacity:.9;
+}
+
+/* ================= FEATURES ================= */
+.feature-box{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:14px 16px;
+    border-radius:16px;
+    background:rgba(255,255,255,.6);
+    border:1px solid rgba(255,255,255,.35);
+    font-weight:600;
+    transition:.3s;
+}
+
+body.dark-mode .feature-box{
+    background:rgba(255,255,255,.04);
+    border:1px solid rgba(255,255,255,.08);
+}
+
+.feature-box i{
+    font-size:18px;
+    color:#22d3ee;
+}
+
+.feature-box:hover{
+    transform:translateY(-3px);
+    box-shadow:0 15px 35px rgba(0,0,0,.25);
+}
+
+/* ================= MOBILE ================= */
+@media(max-width:768px){
+    .about-title{font-size:2rem;}
+}
+</style>
+
+{% endblock content %}

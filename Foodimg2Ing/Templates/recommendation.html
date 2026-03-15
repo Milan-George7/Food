@@ -1,0 +1,334 @@
+{% extends "header.html" %}
+{% block content %}
+
+<div class="container py-5 recommendation-page">
+
+<!-- ================================================= -->
+<!-- HEADER -->
+<!-- ================================================= -->
+<div class="text-center mb-5">
+    <h1 class="font-weight-bold">Nutrition Recommendations & Dietary Report</h1>
+    <p class="text-muted mt-2">
+        Comprehensive food, lifestyle, and diet guidance generated using
+        nutrition science principles and AI-assisted interpretation.
+    </p>
+
+    <!-- TRANSLATION -->
+    <div class="mt-3 d-flex justify-content-center">
+        <div id="google_translate_element"></div>
+    </div>
+</div>
+
+<!-- ================================================= -->
+<!-- INTRODUCTION -->
+<!-- ================================================= -->
+<div class="card section-card mb-4">
+    <div class="card-body">
+        <h4 class="section-title">
+            <i class="fas fa-brain"></i>
+            Understanding Nutrition & Healthy Eating
+        </h4>
+        <p>
+            Nutrition is a foundational component of physical health,
+            mental performance, and long-term well-being. Rather than
+            short-term dieting trends, sustainable nutrition focuses on
+            balance, consistency, and nutrient diversity.
+        </p>
+        <p>
+            This report provides structured dietary recommendations that
+            can be followed gradually. It serves as an educational guide
+            to help individuals make informed food choices and build
+            long-lasting healthy habits.
+        </p>
+        <p class="mb-0">
+            When combined with AI-based food analysis, these guidelines
+            support personalized and data-driven dietary planning.
+        </p>
+    </div>
+</div>
+
+<!-- ================================================= -->
+<!-- CORE PRINCIPLES -->
+<!-- ================================================= -->
+<div class="card section-card mb-4">
+    <div class="card-body">
+        <h4 class="section-title">
+            <i class="fas fa-balance-scale"></i>
+            Core Nutrition Principles
+        </h4>
+        <ul class="styled-list">
+            <li><strong>Balance:</strong> Carbohydrates, proteins, and healthy fats</li>
+            <li><strong>Variety:</strong> Wide range of foods for micronutrients</li>
+            <li><strong>Moderation:</strong> Portion control and mindful eating</li>
+            <li><strong>Consistency:</strong> Sustainable habits over extremes</li>
+        </ul>
+    </div>
+</div>
+
+<!-- ================================================= -->
+<!-- GENERAL FOOD GUIDANCE -->
+<!-- ================================================= -->
+<div class="card section-card mb-4">
+    <div class="card-body">
+        <h4 class="section-title">
+            <i class="fas fa-utensils"></i>
+            General Food Recommendations
+        </h4>
+        <div class="row">
+            <div class="col-md-6">
+                <h6 class="font-weight-bold">Foods to Prefer</h6>
+                <ul class="styled-list">
+                    <li>Whole grains (brown rice, oats, millets)</li>
+                    <li>Vegetables and fruits</li>
+                    <li>Lean proteins (legumes, eggs, fish)</li>
+                    <li>Healthy fats (nuts, seeds, oils)</li>
+                </ul>
+            </div>
+            <div class="col-md-6">
+                <h6 class="font-weight-bold">Foods to Limit</h6>
+                <ul class="styled-list">
+                    <li>Highly processed foods</li>
+                    <li>Refined sugar and sugary drinks</li>
+                    <li>Deep-fried fast foods</li>
+                    <li>High-sodium snacks</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ================================================= -->
+<!-- DIET TYPES -->
+<!-- ================================================= -->
+<div class="card section-card mb-4">
+    <div class="card-body">
+        <h4 class="section-title">
+            <i class="fas fa-leaf"></i>
+            Diet-Specific Recommendations
+        </h4>
+        <div class="row">
+            <div class="col-md-4 mb-3">
+                <div class="diet-box">
+                    <h6>Vegetarian Diet</h6>
+                    <p>
+                        Focus on lentils, legumes, dairy, nuts, and grains.
+                        Combine iron-rich foods with vitamin C.
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-4 mb-3">
+                <div class="diet-box">
+                    <h6>Diabetic-Friendly Diet</h6>
+                    <p>
+                        Prioritize low-glycemic foods, fiber, portion control,
+                        and consistent meal timing.
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-4 mb-3">
+                <div class="diet-box">
+                    <h6>Fitness & Weight Management</h6>
+                    <p>
+                        Balance calories with activity, prioritize protein,
+                        and avoid empty calories.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ================================================= -->
+<!-- LIFESTYLE -->
+<!-- ================================================= -->
+<div class="card section-card mb-4">
+    <div class="card-body">
+        <h4 class="section-title">
+            <i class="fas fa-clock"></i>
+            Meal Timing & Lifestyle Practices
+        </h4>
+        <ul class="styled-list">
+            <li>Maintain regular meal timings</li>
+            <li>Avoid skipping meals</li>
+            <li>Stay hydrated</li>
+            <li>Ensure adequate sleep and movement</li>
+        </ul>
+    </div>
+</div>
+
+<!-- ================================================= -->
+<!-- LONG-TERM HEALTH -->
+<!-- ================================================= -->
+<div class="card section-card mb-4">
+    <div class="card-body">
+        <h4 class="section-title">
+            <i class="fas fa-heartbeat"></i>
+            Long-Term Health Impact
+        </h4>
+        <p>
+            Balanced dietary habits reduce the risk of obesity,
+            metabolic disorders, and cardiovascular diseases.
+        </p>
+    </div>
+</div>
+
+<!-- ================================================= -->
+<!-- ACTIONS -->
+<!-- ================================================= -->
+<div class="text-center mt-5">
+    <button class="btn btn-outline-primary" onclick="downloadPDF()">
+        <i class="fas fa-file-pdf mr-1"></i>
+        Download Full Nutrition Report (PDF)
+    </button>
+</div>
+
+<!-- ================================================= -->
+<!-- DISCLAIMER -->
+<!-- ================================================= -->
+<div class="alert alert-warning mt-5">
+    <strong>Disclaimer:</strong>
+    This report is for educational purposes only and does not replace
+    professional medical or dietary consultation.
+</div>
+
+</div>
+
+<!-- ================================================= -->
+<!-- STYLES (LIGHT + DARK MODE) -->
+<!-- ================================================= -->
+<style>
+body{
+    animation:fadeIn .35s ease-in;
+}
+@keyframes fadeIn{
+    from{opacity:0;transform:translateY(6px)}
+    to{opacity:1;transform:none}
+}
+
+.recommendation-page{ max-width:1100px; }
+
+.section-card{
+    border-radius:20px;
+    border:none;
+    background:rgba(255,255,255,.96);
+    box-shadow:0 20px 50px rgba(0,0,0,.08);
+    transition:.25s;
+}
+.section-card:hover{
+    transform:translateY(-2px);
+    box-shadow:0 30px 70px rgba(0,0,0,.12);
+}
+
+body.dark-mode{
+    background:#020617;
+    color:#e5e7eb;
+}
+body.dark-mode .section-card{
+    background:rgba(2,6,23,.92);
+}
+
+.section-title{
+    font-weight:700;
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+.section-title i{
+    color:#6366f1;
+}
+body.dark-mode .section-title i{
+    color:#22d3ee;
+}
+
+.styled-list{
+    padding-left:20px;
+}
+.styled-list li{
+    margin-bottom:10px;
+}
+.styled-list li::marker{
+    color:#6366f1;
+}
+
+.diet-box{
+    border:1px solid rgba(0,0,0,.08);
+    padding:18px;
+    border-radius:16px;
+    background:rgba(255,255,255,.6);
+}
+body.dark-mode .diet-box{
+    background:rgba(2,6,23,.8);
+    border-color:rgba(255,255,255,.12);
+}
+
+.btn-outline-primary{
+    border-radius:999px;
+    padding:10px 22px;
+}
+body.dark-mode .btn-outline-primary{
+    color:#22d3ee;
+    border-color:#22d3ee;
+}
+body.dark-mode .btn-outline-primary:hover{
+    background:#22d3ee;
+    color:#020617;
+}
+
+.alert-warning{
+    border-radius:16px;
+}
+body.dark-mode .alert-warning{
+    background:#3b2f05;
+    border-color:#854d0e;
+    color:#fde68a;
+}
+
+@media(max-width:768px){
+    h1{font-size:1.75rem;}
+}
+</style>
+
+<!-- ================================================= -->
+<!-- PDF EXPORT -->
+<!-- ================================================= -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+function downloadPDF(){
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF();
+    let y = 15;
+
+    function add(t){
+        doc.text(t, 10, y);
+        y += 8;
+        if(y > 270){ doc.addPage(); y = 15; }
+    }
+
+    doc.setFontSize(16);
+    add("Nutrition Recommendations & Dietary Report");
+
+    doc.setFontSize(11);
+    add("Generated by Pixels to Plate");
+    add("");
+
+    add("Balanced nutrition, sustainable habits, and informed choices");
+    add("support long-term health and wellness.");
+
+    doc.save("Nutrition_Report_Pixels_to_Plate.pdf");
+}
+</script>
+
+<!-- ================================================= -->
+<!-- GOOGLE TRANSLATE -->
+<!-- ================================================= -->
+<script>
+function googleTranslateElementInit(){
+  new google.translate.TranslateElement(
+    {pageLanguage:'en'},
+    'google_translate_element'
+  );
+}
+</script>
+<script src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+{% endblock %}
